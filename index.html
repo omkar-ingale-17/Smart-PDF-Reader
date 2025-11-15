@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart PDF Reader | AI Summarization & Audio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-file-pdf"></i>
+                <h1>Smart PDF Reader</h1>
+                <span class="tagline">AI-Powered Document Intelligence</span>
+            </div>
+            <div class="header-controls">
+                <div class="api-status" id="apiStatus">
+                    <i class="fas fa-circle"></i>
+                    <span>Checking API...</span>
+                </div>
+                <button class="btn-icon" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h2>Upload PDF Document</h2>
+                    </div>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3>Drop your PDF here</h3>
+                        <p>or click to browse files</p>
+                        <input type="file" id="fileInput" accept=".pdf" hidden>
+                    </div>
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <div class="file-details">
+                            <i class="fas fa-file-pdf"></i>
+                            <div>
+                                <div class="file-name" id="fileName"></div>
+                                <div class="file-meta" id="fileMeta"></div>
+                            </div>
+                        </div>
+                        <button class="btn-remove" id="removeFile">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing Section -->
+            <section class="processing-section">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cogs"></i>
+                        <h2>Document Processing</h2>
+                    </div>
+                    <div class="processing-controls">
+                        <button class="btn-primary" id="extractBtn" disabled>
+                            <i class="fas fa-extract"></i>
+                            Extract Text
+                        </button>
+                        <button class="btn-primary" id="summarizeBtn" disabled>
+                            <i class="fas fa-brain"></i>
+                            AI Summarize
+                        </button>
+                        <button class="btn-primary" id="audioBtn" disabled>
+                            <i class="fas fa-volume-up"></i>
+                            Text to Speech
+                        </button>
+                        <button class="btn-secondary" id="clearBtn" disabled>
+                            <i class="fas fa-broom"></i>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Display -->
+            <section class="content-section">
+                <div class="content-grid">
+                    <!-- Extracted Text -->
+                    <div class="card text-card">
+                        <div class="card-header">
+                            <i class="fas fa-align-left"></i>
+                            <h2>Extracted Text</h2>
+                            <div class="text-stats" id="textStats">
+                                <span><i class="fas fa-font"></i> <span id="wordCount">0</span> words</span>
+                                <span><i class="fas fa-clock"></i> <span id="readTime">0</span> min</span>
+                            </div>
+                        </div>
+                        <div class="text-content" id="extractedText">
+                            <div class="placeholder">
+                                <i class="fas fa-file-alt"></i>
+                                <p>Extracted text will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Summary -->
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <i class="fas fa-robot"></i>
+                            <h2>AI Summary</h2>
+                            <div class="summary-controls">
+                                <button class="btn-icon" id="copySummary" title="Copy Summary">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-content" id="summaryText">
+                            <div class="placeholder">
+                                <i class="fas fa-sparkles"></i>
+                                <p>AI-generated summary will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audio Player -->
+                    <div class="card audio-card">
+                        <div class="card-header">
+                            <i class="fas fa-headphones"></i>
+                            <h2>Audio Player</h2>
+                        </div>
+                        <div class="audio-content" id="audioContent">
+                            <div class="audio-placeholder" id="audioPlaceholder">
+                                <i class="fas fa-volume-mute"></i>
+                                <p>Convert text to audio to enable player</p>
+                            </div>
+                            <div class="audio-player" id="audioPlayer" style="display: none;">
+                                <div class="audio-info">
+                                    <div class="audio-title" id="audioTitle">PDF Audio</div>
+                                    <div class="audio-status" id="audioStatus">Ready to play</div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar">
+                                        <div class="progress" id="progressBar"></div>
+                                    </div>
+                                    <div class="time-display">
+                                        <span id="currentTime">0:00</span>
+                                        <span id="totalTime">0:00</span>
+                                    </div>
+                                </div>
+                                <div class="audio-controls">
+                                    <button class="btn-icon" id="playBtn">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button class="btn-icon" id="pauseBtn">
+                                        <i class="fas fa-pause"></i>
+                                    </button>
+                                    <button class="btn-icon" id="stopBtn">
+                                        <i class="fas fa-stop"></i>
+                                    </button>
+                                    <div class="volume-control">
+                                        <button class="btn-icon" id="muteBtn">
+                                            <i class="fas fa-volume-up"></i>
+                                        </button>
+                                        <input type="range" id="volumeSlider" min="0" max="100" value="80">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Smart PDF Reader. AI-Powered Document Processing.</p>
+        </footer>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal" id="loadingModal" style="display: none;">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <h3 id="loadingTitle">Processing</h3>
+            <p id="loadingMessage">Please wait...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
